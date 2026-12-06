@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
+import { ShopRanking } from '../components/ShopRanking';
 import { ShopCover } from '../components/ShopCover';
 import { GAMES } from '../data/games';
 import { mapsUrl, shopArea, useShops, type Shop, type ShopEvent } from '../data/shops';
@@ -140,6 +141,8 @@ export function Gym() {
           <p className="card gym__address">{shop.address}</p>
         </section>
       )}
+
+      {live && <ShopRanking shopId={shop.id} shopName={shop.name} />}
 
       <section className="section">
         <h2 className="section-title">อีเวนต์ที่กำลังจะมาถึง</h2>

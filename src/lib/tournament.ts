@@ -60,3 +60,10 @@ export function useLoad<T>(path: string | null, refreshMs = 0) {
 
   return { data, error, loading, reload };
 }
+
+export type ShopLeader = {
+  shopId: string; shopName: string; shopProvince: string | null; userId: number; name: string;
+  points: number; wins: number; losses: number; draws: number; events: number; players: number;
+};
+export type Period = 'week' | 'month' | 'all';
+export const PERIODS: [Period, string][] = [['week', 'สัปดาห์นี้'], ['month', 'เดือนนี้'], ['all', 'ตลอดกาล']];

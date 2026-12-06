@@ -198,3 +198,11 @@ select.rankings__select {
   flex-wrap: wrap;
   gap: 2px 12px;
 }
+
+.rankings__shop {
+  font-size: 15px;
+  font-weight: 600;
+}
+.rankings__select--shop {
+  flex: 1.6;
+}

@@ -645,3 +645,117 @@ a.rank-row:hover {
   line-height: 1.6;
   text-align: center;
 }
+
+/* Gym Leader card */
+.leader-card {
+  display: block;
+  padding: 2px;
+  border-radius: 18px;
+  background: var(--holo);
+  color: var(--text);
+}
+.leader-card:hover {
+  color: var(--text);
+}
+.leader-card__inner {
+  border-radius: 16px;
+  background: #161a22;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.leader-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.leader-card__label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.leader-card__main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.leader-card__cup {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.leader-card__who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.leader-card__name {
+  font-size: 20px;
+  font-weight: 600;
+}
+.leader-card__handle {
+  font-size: 13px;
+  color: var(--muted);
+}
+.leader-card__score {
+  text-align: right;
+}
+.leader-card__pts {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Per-shop ranking block */
+.shop-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.shop-ranking .section-head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shop-ranking__all {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.mini-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.mini-switch button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+.mini-switch button[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}

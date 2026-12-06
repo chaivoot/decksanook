@@ -302,6 +302,33 @@ export const tournamentRoutes: [string, RegExp, Handler][] = [
     );
     return rows;
   }],
+  ['GET', /^rankings\/leaders$/, async (c) => {
+    // The top player of every shop that has confirmed results in the period: each shop's Gym Leader.
+    const game = c.query.get('game');
+    const since = periodStart(c.query.get('period'));
+    return q(
+      `${SCORE_SQL},
+       per_shop as (
+         select pe.shop_id, pe.user_id, ${SCORE_COLS}
+         from per_event pe
+         where ($1::text is null or pe.game = $1) ${since ? `and pe.starts_at >= ${since}` : ''}
+         group by pe.shop_id, pe.user_id
+       ),
+       ranked as (
+         select ps.*, u.display_name as name,
+           row_number() over (partition by ps.shop_id order by ps.points desc, ps.wins desc, u.display_name) as place,
+           count(*) over (partition by ps.shop_id)::int as players
+         from per_shop ps join users u on u.id = ps.user_id
+       )
+       select r.shop_id as "shopId", s.name as "shopName", s.province as "shopProvince", r.user_id as "userId", r.name,
+         r.points, r.wins, r.losses, r.draws, r.events, r.players
+       from ranked r join shops s on s.id = r.shop_id
+       where r.place = 1
+       order by r.players desc, r.points desc, s.name
+       limit 100`,
+      [game && GAME_KEYS.includes(game) ? game : null],
+    );
+  }],
   ['GET', /^players\/(\d+)$/, async (_c, id) => {
     const userId = Number(id);
     const [player] = await q<{ id: number; name: string; createdAt: string }>(
