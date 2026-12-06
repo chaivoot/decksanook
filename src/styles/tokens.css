@@ -1,0 +1,47 @@
+/* Night Table: dark card-shop-at-night theme. */
+:root {
+  --bg: #0f1218;
+  --bg-dot: #1c212b;
+  --surface: #171b23;
+  --surface-2: #1f2430;
+  --surface-raised: #1f2532;
+  --surface-sunken: #151a22;
+  --surface-hero: #1a1f29;
+  --nav-bg: #12161d;
+  --placeholder: #222835;
+  --avatar: #2b3345;
+
+  --border: #2a3140;
+  --border-soft: #222835;
+  --border-dash: #2f3646;
+  --border-nav: #252b37;
+  --ring-idle: #4a5366;
+
+  --text: #eef0f4;
+  --text-menu: #c9ceda;
+  --muted: #a3abba;
+  --faint: #7d8698;
+  --nav-idle: #8b93a3;
+
+  --accent: #c8f25a;
+  --accent-hover: #ddf78f;
+  --on-accent: #141a05;
+  --accent-soft: rgba(200, 242, 90, 0.12);
+  --accent-softer: rgba(200, 242, 90, 0.1);
+  --accent-row: rgba(200, 242, 90, 0.06);
+
+  --danger: #ff8a8a;
+  --danger-soft: rgba(255, 138, 138, 0.14);
+  --warn: #ffc845;
+  --warn-soft: rgba(255, 200, 69, 0.14);
+  --on-warn: #1a1405;
+  --info: #4fb3ff;
+
+  --holo: linear-gradient(125deg, #c8f25a 0%, #4fb3ff 50%, #b18cff 100%);
+
+  --font-display: 'Bai Jamjuree', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+
+  --screen-max: 480px;
+  --nav-height: 76px;
+}

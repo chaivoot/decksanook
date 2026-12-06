@@ -1,0 +1,227 @@
+.gym {
+  gap: 24px;
+}
+.gym__hero {
+  position: relative;
+  height: 180px;
+  background-color: var(--surface-hero);
+  background-image: repeating-linear-gradient(135deg, var(--placeholder) 0 10px, transparent 10px 20px);
+}
+.gym__hero-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(15, 18, 24, 0.85);
+}
+.gym__hero-actions {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+.gym__intro {
+  margin-top: -8px;
+}
+.gym__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gym__title {
+  font-size: 28px;
+}
+.gym__cta {
+  display: flex;
+  gap: 10px;
+}
+.gym__cta-btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gym__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gym__fact {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.gym__fact dt,
+.gym__fact-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.gym__fact-value {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.gym__fact-value.is-positive {
+  color: var(--accent);
+}
+
+.gym__contacts {
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.gym__contact,
+.gym__contact:hover {
+  height: 64px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+.schedule-row.is-today {
+  background: var(--accent-row);
+}
+.schedule-row__when {
+  flex: none;
+  width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.schedule-row__day {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.schedule-row.is-today .schedule-row__day {
+  color: var(--accent);
+}
+.schedule-row__time {
+  font-size: 12px;
+  color: var(--muted);
+}
+.schedule-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.schedule-row__title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.schedule-row__game {
+  font-size: 12px;
+  font-weight: 600;
+}
+.schedule-row__game span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.schedule-row__fee {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gym__block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gym__block-title {
+  padding: 0 20px;
+}
+.gym__leaders {
+  gap: 10px;
+}
+.leader-tile {
+  flex: none;
+  width: 150px;
+  padding: 14px;
+  border-top-width: 3px;
+  border-top-style: solid;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.leader-tile__game {
+  font-size: 12px;
+  font-weight: 600;
+}
+.leader-tile__who {
+  display: flex;
+  flex-direction: column;
+}
+.leader-tile__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gym__rank-filter {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.gym-rank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+}
+.gym-rank__no {
+  width: 20px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+.gym-rank__no.is-first {
+  color: var(--accent);
+}
+.gym-rank__name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+.gym-rank__name span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.gym-rank__pts {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}

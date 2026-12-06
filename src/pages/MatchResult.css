@@ -1,0 +1,242 @@
+/* Shared by the Report (winner submits) and Confirm (opponent confirms) screens. */
+@import './Event.css';
+
+.result__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+.result__context {
+  font-size: 14px;
+  color: var(--muted);
+}
+.result__spacer {
+  width: 44px;
+}
+.result__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  gap: 20px;
+}
+.result__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.result__title {
+  font-size: 32px;
+  line-height: normal;
+}
+.result__lead {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.result__grow {
+  flex: 1;
+}
+
+.result__options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.result-option {
+  height: 84px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.result-option[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-softer);
+}
+.result-option__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.result-option__label {
+  font-size: 19px;
+  font-weight: 600;
+}
+.result-option__sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.result-option__ring {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--ring-idle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-accent);
+}
+.result-option__ring svg {
+  opacity: 0;
+}
+.result-option[aria-checked='true'] .result-option__ring {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.result-option[aria-checked='true'] .result-option__ring svg {
+  opacity: 1;
+}
+
+.result__send {
+  height: 60px;
+  border-radius: 16px;
+  font-size: 18px;
+}
+.result__send:disabled {
+  background: var(--placeholder);
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.result__done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 18px;
+  text-align: center;
+}
+.result__done--tight {
+  gap: 16px;
+}
+.result__halo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(200, 242, 90, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.result__badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.result__badge--danger {
+  background: rgba(255, 138, 138, 0.16);
+  color: var(--danger);
+}
+.result__done-title {
+  font-size: 26px;
+  line-height: normal;
+}
+.result__done-title--lg {
+  font-size: 28px;
+}
+.result__done-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.result__done-text strong {
+  color: var(--text);
+}
+.result__hint {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.result__actions {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.result__actions--inline {
+  margin-top: 0;
+}
+.result__primary {
+  height: 56px;
+  border-radius: 16px;
+  font-size: 17px;
+}
+.result__secondary {
+  height: 52px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+.result__stretch {
+  align-self: stretch;
+  margin-top: 12px;
+}
+
+.confirm-card {
+  padding: 22px 18px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.confirm-card__player {
+  gap: 8px;
+}
+.confirm-card__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.confirm-card__pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--placeholder);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.confirm-card__pill.is-win {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.confirm-card__note {
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-dash);
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+.confirm-card__note strong {
+  color: var(--accent);
+}
+.confirm__yes {
+  height: 64px;
+  border-radius: 16px;
+  font-size: 19px;
+}
+.confirm__no {
+  color: var(--danger);
+  font-weight: 500;
+}

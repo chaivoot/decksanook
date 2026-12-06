@@ -1,0 +1,165 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Avatar } from '../components/Avatar';
+import { BottomNav } from '../components/BottomNav';
+import { GameTag } from '../components/GameTag';
+import { Icon } from '../components/Icon';
+import { Logo } from '../components/Logo';
+import { RankRow, type RankEntry } from '../components/RankRow';
+import { GAMES, type GameKey } from '../data/games';
+import './Home.css';
+
+const gameFilters: GameKey[] = ['pkm', 'op', 'dg', 'ygo', 'ua'];
+
+const events: {
+  game: GameKey; day: string; time: string; title: string; gym: string;
+  dist: string; format: string; seats: string; fee: string;
+}[] = [
+  { game: 'pkm', day: 'วันนี้', time: '19:00', title: 'Weekly Swiss คืนวันอาทิตย์', gym: 'โต๊ะกลาง สามย่าน', dist: '1.2 กม.', format: 'Swiss', seats: '18/32', fee: '฿100' },
+  { game: 'op', day: 'พรุ่งนี้', time: '18:30', title: 'Store Tournament', gym: 'Side Deck อารีย์', dist: '3.4 กม.', format: 'Single Elim', seats: '9/16', fee: '฿150' },
+  { game: 'dg', day: 'อ. 8 ธ.ค.', time: '19:30', title: 'มือใหม่หัดแข่ง', gym: 'การ์ดบ้านนา ลาดพร้าว', dist: '6.0 กม.', format: 'Swiss', seats: '6/16', fee: 'ฟรี' },
+];
+
+const ranks: RankEntry[] = [
+  { no: 1, name: 'ภูมิ', gym: 'โต๊ะกลาง สามย่าน', pts: 42, dir: 'same' },
+  { no: 2, name: 'มายด์', gym: 'Side Deck อารีย์', pts: 38, dir: 'up', move: 2 },
+  { no: 3, name: 'โอ๊ต', gym: 'การ์ดบ้านนา ลาดพร้าว', pts: 35, dir: 'down', move: 1 },
+  { no: 4, name: 'เฟิร์น', gym: 'โต๊ะกลาง สามย่าน', pts: 31, dir: 'up', move: 4 },
+  { no: 5, name: 'บอส', gym: 'Side Deck อารีย์', pts: 29, dir: 'down', move: 2 },
+];
+
+const news: { cat: string; game: GameKey; title: string; when: string }[] = [
+  { cat: 'ฝั่งเล่น', game: 'pkm', title: 'สรุป meta ระดับร้านสัปดาห์ที่ผ่านมา: เด็คไหนติด Top 8 บ่อยสุด', when: '2 ชม. ที่แล้ว' },
+  { cat: 'ฝั่งสะสม', game: 'op', title: 'ตารางวางขายชุดใหม่เดือนหน้า [รอข้อมูลจริง]', when: 'เมื่อวาน' },
+  { cat: 'ประกาศร้าน', game: 'dg', title: 'การ์ดบ้านนา ลาดพร้าว เปิดโต๊ะเพิ่ม 4 โต๊ะ รับคืนวันธรรมดา', when: '3 วันที่แล้ว' },
+];
+
+export function Home() {
+  const [game, setGame] = useState<GameKey | null>(null);
+  const shownEvents = game ? events.filter((e) => e.game === game) : events;
+
+  return (
+    <div className="screen screen--dotted home">
+      <header className="home__header">
+        <Logo />
+        <div className="home__actions">
+          <button className="icon-btn" aria-label="การแจ้งเตือน">
+            <Icon name="bell" />
+            <span className="home__unread" />
+          </button>
+          <Link to="/profile" aria-label="โปรไฟล์ของฉัน" className="home__me">ภ</Link>
+        </div>
+      </header>
+
+      <section className="home__hero">
+        <h1 className="page-title home__title">คืนนี้ไปเล่นร้านไหนดี?</h1>
+        <label className="search">
+          <Icon name="search" />
+          <input type="search" aria-label="ค้นหา" placeholder="ค้นหาร้าน อีเวนต์ หรือผู้เล่น" />
+        </label>
+      </section>
+
+      <div role="group" aria-label="เลือกเกม" className="hscroll home__games">
+        <button className="game-chip" aria-pressed={game === null} onClick={() => setGame(null)}>ทุกเกม</button>
+        {gameFilters.map((key) => (
+          <button key={key} className="game-chip" aria-pressed={game === key} onClick={() => setGame(key)}>
+            <span className="game-chip__dot" style={{ background: GAMES[key].color }} />
+            {GAMES[key].name}
+          </button>
+        ))}
+      </div>
+
+      <section className="home__block">
+        <div className="section-head home__pad">
+          <h2 className="section-title">อีเวนต์ใกล้คุณ</h2>
+          <Link to="/event" className="section-link">ดูทั้งหมด</Link>
+        </div>
+        {shownEvents.length === 0 ? (
+          <p className="home__empty">ยังไม่มีอีเวนต์ของเกมนี้ใกล้คุณ</p>
+        ) : (
+          <div className="hscroll home__events">
+            {shownEvents.map((e) => (
+              <Link key={e.title} to="/event" className="card event-card">
+                <div className="event-card__top">
+                  <GameTag game={e.game} />
+                  <span className="event-card__when">{e.day} · {e.time}</span>
+                </div>
+                <div className="event-card__body">
+                  <span className="event-card__title">{e.title}</span>
+                  <span className="event-card__gym">{e.gym} · {e.dist}</span>
+                </div>
+                <div className="event-card__foot">
+                  <span>{e.format} · สมัครแล้ว <strong>{e.seats}</strong></span>
+                  <strong>{e.fee}</strong>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">Gym Leader สัปดาห์นี้</h2>
+        <Link to="/profile" className="leader-card">
+          <div className="leader-card__inner">
+            <div className="leader-card__top">
+              <span className="leader-card__label">GYM LEADER · POKÉMON</span>
+              <span className="section-note">โต๊ะกลาง สามย่าน</span>
+            </div>
+            <div className="leader-card__main">
+              <Avatar initial="ภ" size={64} radius={16} fontSize={26} display>
+                <span className="leader-card__cup"><Icon name="cup" size={15} strokeWidth={2.2} /></span>
+              </Avatar>
+              <div className="leader-card__who">
+                <span className="leader-card__name">ภูมิ</span>
+                <span className="leader-card__handle">@phum.tcg · ครองตำแหน่ง 3 สัปดาห์ติด</span>
+              </div>
+              <div className="leader-card__score">
+                <div className="leader-card__pts">42</div>
+                <div className="section-note">แต้ม</div>
+              </div>
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      <section className="section">
+        <div className="section-head section-head--center">
+          <h2 className="section-title">Ranking สัปดาห์นี้</h2>
+          <span className="section-note">รีเซ็ตจันทร์ 00:00 · อีก 10 ชม.</span>
+        </div>
+        <div className="list-card">
+          {ranks.map((r) => <RankRow key={r.no} entry={r} />)}
+          <Link to="/rankings" className="home__all-ranks">
+            ดู ranking ทั้งหมด
+            <Icon name="chevronRight" size={16} strokeWidth={2} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <h2 className="section-title">ข่าวล่าสุด</h2>
+          <Link to="/" className="section-link">ข่าวทั้งหมด</Link>
+        </div>
+        <div className="home__news">
+          {news.map((n) => (
+            <Link key={n.title} to="/" className="card news-card">
+              <div className="news-card__thumb stripes" aria-hidden="true" />
+              <div className="news-card__body">
+                <div className="news-card__meta">
+                  <span>{n.cat}</span>
+                  <span style={{ color: GAMES[n.game].color }}>{GAMES[n.game].name}</span>
+                </div>
+                <span className="news-card__title">{n.title}</span>
+                <span className="section-note">{n.when}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <BottomNav />
+    </div>
+  );
+}

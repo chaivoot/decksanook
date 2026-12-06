@@ -1,0 +1,230 @@
+.event {
+  gap: 20px;
+}
+.event__header {
+  padding: 14px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.event__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.event__back {
+  margin-left: -10px;
+}
+.event__live {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.event__live .live-badge__dot {
+  width: 8px;
+  height: 8px;
+}
+.event__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.event__tag {
+  align-self: flex-start;
+}
+.event__title {
+  font-size: 26px;
+}
+.event__meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.event__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.event__tabs::-webkit-scrollbar {
+  display: none;
+}
+.event__tabs button {
+  flex: none;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+}
+.event__tabs button[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.my-match {
+  margin: 0 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.my-match__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.my-match__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.my-match__clock {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+.my-match__report {
+  height: 56px;
+  border-radius: 14px;
+  font-size: 17px;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.versus__player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.versus__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.versus__vs {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+.event__progress {
+  gap: 8px;
+}
+.event__progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.event__progress-head strong {
+  font-weight: 600;
+}
+.event__progress-track {
+  height: 8px;
+  background: var(--placeholder);
+}
+
+.event__h2 {
+  font-size: 19px;
+}
+
+.pairing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.pairing__table {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--placeholder);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pairing__players {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+.pairing__player.is-winner {
+  font-weight: 600;
+}
+.pairing__player.is-loser {
+  color: var(--muted);
+}
+.pairing__won {
+  margin-left: 8px;
+}
+.pairing__status {
+  padding: 4px 8px;
+}
+
+.standings__row {
+  display: grid;
+  grid-template-columns: 28px 1fr 84px 48px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.standings__row--head {
+  font-size: 12px;
+  color: var(--muted);
+}
+.standings__row.is-me {
+  background: var(--accent-row);
+}
+.standings__name {
+  font-weight: 500;
+}
+.standings__pts {
+  text-align: right;
+}
+
+.deck-policy {
+  margin: 0 20px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  border: 1px dashed var(--border-dash);
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.deck-policy svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--text);
+}
+.deck-policy strong {
+  color: var(--text);
+  font-weight: 600;
+}
