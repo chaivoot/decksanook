@@ -3,6 +3,7 @@ import { Avatar } from '../components/Avatar';
 import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
+import { ProfileSocial } from '../components/ProfileSocial';
 import { GAMES, type GameKey } from '../data/games';
 import { formatDate } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -102,6 +103,8 @@ export function Profile() {
           ))}
         </dl>
       </section>
+
+      <ProfileSocial playerId={player.id} playerName={player.name} isMe={isMe} signedIn={Boolean(user)} />
 
       <section className="section">
         <div className="section-head">

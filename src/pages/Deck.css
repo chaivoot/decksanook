@@ -1,0 +1,134 @@
+.deck__header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.deck__edit {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.deck__pad {
+  margin: 0 20px;
+}
+.deck__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.deck__title {
+  font-size: 28px;
+}
+.deck__meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+.deck__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+}
+.deck__list {
+  margin: 0;
+  padding: 16px;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deck__note {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.deck__lock {
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.deck__lock strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text);
+}
+.deck__action {
+  align-self: stretch;
+  min-height: 52px;
+  border-radius: 14px;
+  font-size: 16px;
+  gap: 8px;
+}
+.deck__lock .deck__action {
+  margin-top: 8px;
+}
+.deck__delete {
+  color: var(--danger);
+}
+.deck__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 32px;
+}
+.deck__textarea {
+  min-height: 220px;
+}
+.deck__visibility {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.deck__visibility legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.deck__choice {
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.deck__choice.is-on {
+  border-color: var(--accent);
+}
+.deck__choice input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.deck__choice span {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+.deck__choice small {
+  font-size: 12px;
+  color: var(--muted);
+}

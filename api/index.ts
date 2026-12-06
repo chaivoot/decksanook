@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { dbConfigured, q } from './_lib/db.js';
 import { SCHEMA } from './_lib/schema.js';
+import { socialRoutes } from './_lib/social.js';
 import { tournamentRoutes } from './_lib/tournament.js';
 import {
   type Ctx, GAME_KEYS, HttpError, checkPassword, currentUser, games, hashPassword, imageUrl, readBody,
@@ -347,18 +348,30 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     if (!res.getHeader('Cache-Control')) res.setHeader('Cache-Control', 'no-store');
     res.end(JSON.stringify(data));
   };
-  try {
-    for (const [m, pattern, fn] of [...routes, ...tournamentRoutes]) {
+  const run = async () => {
+    for (const [m, pattern, fn] of [...routes, ...tournamentRoutes, ...socialRoutes]) {
       const match = m === method ? pattern.exec(route) : null;
       if (!match) continue;
       if (route !== 'status' && !dbConfigured()) throw new HttpError(503, 'ยังไม่ได้เชื่อมฐานข้อมูล (DATABASE_URL)');
-      const { json, raw } = await readBody(req);
+      body ??= await readBody(req);
       const user = route === 'status' || route === 'setup' ? null : await currentUser(req);
       const params = match.slice(1).map((p) => decodeURIComponent(p));
-      const data = await fn({ req, res, method, query: url.searchParams, body: json, raw, user }, ...params);
-      return send(200, data);
+      return fn({ req, res, method, query: url.searchParams, body: body.json, raw: body.raw, user }, ...params);
     }
     throw new HttpError(404, 'ไม่พบเส้นทางนี้');
+  };
+  let body: Awaited<ReturnType<typeof readBody>> | undefined;
+  try {
+    try {
+      return send(200, await run());
+    } catch (err) {
+      // A table added by a newer version is missing on an installed database: bring the schema up to date and retry once.
+      if ((err as { code?: string }).code !== '42P01' || route === 'setup') throw err;
+      const [{ installed }] = await q<{ installed: boolean }>(`select to_regclass('public.users') is not null as installed`);
+      if (!installed) throw err;
+      await q(SCHEMA);
+      return send(200, await run());
+    }
   } catch (err) {
     if (err instanceof HttpError) {
       res.removeHeader('Cache-Control');

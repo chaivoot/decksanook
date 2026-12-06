@@ -183,3 +183,80 @@
   border-radius: 12px;
   font-size: 13px;
 }
+
+/* Following, decks and deck requests */
+.social__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.social__counts {
+  font-size: 14px;
+  color: var(--muted);
+}
+.social__counts strong {
+  color: var(--text);
+}
+.social__follow,
+a.social__follow {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  gap: 6px;
+}
+.social__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.social__request {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.social__actions {
+  display: flex;
+  gap: 8px;
+}
+.social__hint {
+  display: block;
+  margin-top: 8px;
+}
+.deck-row,
+a.deck-row:hover {
+  min-height: 60px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+.deck-row .status-chip {
+  flex: none;
+}
+.deck-row__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.deck-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.deck-row__name {
+  font-size: 15px;
+  font-weight: 500;
+}
+.deck-row > svg {
+  flex: none;
+  color: var(--faint);
+}

@@ -21,6 +21,7 @@ npm run dev
 | `/match/:id` | A player's match: report the result, confirm it, or flag it for staff |
 | `/rankings` | Ranking by week, month or all time, per game and shop |
 | `/profile`, `/players/:id` | Player profile, badges and history |
+| `/decks/:id`, `/decks/new` | A deck and the deck editor |
 | `/news/:id` | News article |
 | `/login` | Sign in or register |
 | `/admin` | Back office (shops, events, news, ownership requests) |
@@ -85,3 +86,12 @@ opponent confirms or disputes it, and staff can set any result directly. Once ev
 is confirmed, staff pair the next round or finish the event.
 
 Ranking points come only from confirmed matches: win 2, draw 1, plus 3 for each event attended.
+
+## Following and decks
+
+Players can follow each other and keep decks on their profile. A deck is public, private, or
+"by request": a follower asks to see it and the owner approves or rejects each request from their
+profile. The card list is only sent to viewers who are allowed to read it (`api/_lib/social.ts`).
+
+New tables are created automatically the first time a newer version needs them, so `/admin/setup`
+only has to be run once.

@@ -89,4 +89,34 @@ create table if not exists matches (
   updated_at timestamptz not null default now()
 );
 create index if not exists matches_event_idx on matches (event_id, round);
+
+create table if not exists follows (
+  follower_id int not null references users on delete cascade,
+  followee_id int not null references users on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (follower_id, followee_id)
+);
+create index if not exists follows_followee_idx on follows (followee_id);
+
+create table if not exists decks (
+  id serial primary key,
+  user_id int not null references users on delete cascade,
+  name text not null,
+  game text not null,
+  list text not null default '',
+  note text not null default '',
+  visibility text not null default 'request' check (visibility in ('public', 'request', 'private')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists decks_user_idx on decks (user_id);
+
+create table if not exists deck_requests (
+  deck_id int not null references decks on delete cascade,
+  requester_id int not null references users on delete cascade,
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  created_at timestamptz not null default now(),
+  decided_at timestamptz,
+  primary key (deck_id, requester_id)
+);
 `;

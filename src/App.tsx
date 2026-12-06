@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { Gyms } from './pages/Gyms';
 import { Gym } from './pages/Gym';
+import { DeckEdit, DeckPage } from './pages/Deck';
 import { Event } from './pages/Event';
 import { Events } from './pages/Events';
 import { MatchPage } from './pages/MatchPage';
@@ -37,6 +38,9 @@ export function App() {
         <Route path="/rankings" element={<Rankings />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/players/:playerId" element={<Profile />} />
+        <Route path="/decks/new" element={<DeckEdit />} />
+        <Route path="/decks/:deckId" element={<DeckPage />} />
+        <Route path="/decks/:deckId/edit" element={<DeckEdit />} />
         <Route path="/shop" element={<Navigate to="/admin" replace />} />
         <Route path="/admin/events/:eventId" element={<RunEvent />} />
         <Route path="/news/:newsId" element={<News />} />
