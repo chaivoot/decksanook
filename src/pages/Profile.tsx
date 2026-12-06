@@ -47,7 +47,7 @@ export function Profile() {
         </div>
         <span className="profile__badge">GYM LEADER</span>
         <h1 className="page-title profile__name">ภูมิ</h1>
-        <span className="profile__handle">@phum.tcg · ร้านประจำ <Link to="/gyms/tohklang-samyan">โต๊ะกลาง สามย่าน</Link></span>
+        <span className="profile__handle">@phum.tcg · ร้านประจำ <Link to="/gyms">โต๊ะกลาง สามย่าน</Link></span>
         <div className="tag-row profile__games">
           <GameTag game="pkm" />
           <GameTag game="op" />

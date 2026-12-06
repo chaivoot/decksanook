@@ -6,6 +6,7 @@ export const GAMES = {
   ygo: { name: 'Yu-Gi-Oh!', color: '#3ED6B5', bg: 'rgba(62,214,181,0.14)' },
   ua: { name: 'Union Arena', color: '#B18CFF', bg: 'rgba(177,140,255,0.14)' },
   mtg: { name: 'Magic', color: '#E8E1D0', bg: 'rgba(232,225,208,0.12)' },
+  vg: { name: 'Vanguard', color: '#FF8FC0', bg: 'rgba(255,143,192,0.14)' },
 } as const;
 
 export type GameKey = keyof typeof GAMES;

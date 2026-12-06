@@ -32,4 +32,15 @@ npm run dev
 - `src/components/`: shared components (`Icon`, `Avatar`, `GameTag`, `RankRow`, `BottomNav`, ...)
 - `src/pages/`: one component and stylesheet per screen
 
-All shop names, players, scores and news are sample data defined in each page.
+## Shop data
+
+`src/data/shops.json` holds real trading-card-game shops in Thailand (board-game-only shops are not targeted), compiled in December 2026 from each publisher's official lists:
+
+- Pokémon TCG Thailand shop map and official event search (asia.pokemon-card.com/th)
+- Wizards of the Coast store locator (Magic)
+- Thai Vanguard registered-shop list (thaivanguard.net, dated March 2025)
+- Bandai official store lists for One Piece and Union Arena (2023 to mid-2024)
+
+A shop is included only if an official list from 2024 or later names it. Only fields a source states are stored; `verified` is the year of the latest listing. Shops the Pokémon site marks as terminated are left out. Digimon and current Yu-Gi-Oh! lists were not available online, so those games are under-represented.
+
+Events, players, rankings and news are still sample data defined in each page, and the shop names inside them are fictional.

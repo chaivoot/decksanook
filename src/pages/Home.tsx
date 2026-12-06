@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { RankRow, type RankEntry } from '../components/RankRow';
 import { GAMES, type GameKey } from '../data/games';
+import { PROVINCES, SHOPS } from '../data/shops';
 import './Home.css';
 
 const gameFilters: GameKey[] = ['pkm', 'op', 'dg', 'ygo', 'ua'];
@@ -57,6 +58,11 @@ export function Home() {
           <Icon name="search" />
           <input type="search" aria-label="ค้นหา" placeholder="ค้นหาร้าน อีเวนต์ หรือผู้เล่น" />
         </label>
+        <Link to="/gyms" className="home__shops">
+          <Icon name="pin" size={18} />
+          <span>ร้านการ์ดเกม <strong>{SHOPS.length}</strong> ร้าน ใน <strong>{PROVINCES.length}</strong> จังหวัด</span>
+          <Icon name="chevronRight" size={16} strokeWidth={2} />
+        </Link>
       </section>
 
       <div role="group" aria-label="เลือกเกม" className="hscroll home__games">

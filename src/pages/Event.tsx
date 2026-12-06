@@ -47,7 +47,7 @@ export function Event() {
     <div className="screen event">
       <header className="event__header">
         <div className="event__bar">
-          <Link to="/gyms/tohklang-samyan" aria-label="กลับไปหน้าร้าน" className="icon-btn icon-btn--ghost event__back">
+          <Link to="/gyms" aria-label="กลับไปหน้าค้นหาร้าน" className="icon-btn icon-btn--ghost event__back">
             <Icon name="chevronLeft" size={22} strokeWidth={2} />
           </Link>
           <span className="live-badge event__live">

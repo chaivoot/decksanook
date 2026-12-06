@@ -1,136 +1,130 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
-import type { GameKey } from '../data/games';
+import { GAMES, type GameKey } from '../data/games';
+import { GAME_COUNTS, PROVINCES, SHOP_GAMES, SHOPS, shopArea } from '../data/shops';
 import './Gyms.css';
 
-const gyms: {
-  id: string; name: string; area: string; dist: string; open: string; isOpen: boolean;
-  games: GameKey[]; seats: string; extras: string; next: string;
-}[] = [
-  { id: 'tohklang-samyan', name: 'โต๊ะกลาง สามย่าน', area: 'ปทุมวัน', dist: '1.2 กม.', open: 'เปิดอยู่ · ปิด 23:00', isOpen: true, games: ['pkm', 'op', 'ygo'], seats: '12 โต๊ะ', extras: 'รับซื้อการ์ด · ขายซิงเกิล', next: 'วันนี้ 19:00 Weekly Swiss' },
-  { id: 'side-deck-ari', name: 'Side Deck อารีย์', area: 'พญาไท', dist: '3.4 กม.', open: 'เปิดอยู่ · ปิด 22:00', isOpen: true, games: ['op', 'dg', 'pkm'], seats: '8 โต๊ะ', extras: 'ขายซิงเกิล', next: 'พรุ่งนี้ 18:30 Store Tournament' },
-  { id: 'card-baanna-ladprao', name: 'การ์ดบ้านนา ลาดพร้าว', area: 'จตุจักร', dist: '6.0 กม.', open: 'เปิด 13:00 พรุ่งนี้', isOpen: false, games: ['dg', 'pkm'], seats: '16 โต๊ะ', extras: 'รับซื้อการ์ด', next: 'อ. 8 ธ.ค. 19:30 มือใหม่หัดแข่ง' },
-  { id: 'mana-corner-bangna', name: 'Mana Corner บางนา', area: 'บางนา', dist: '11 กม.', open: 'เปิดอยู่ · ปิด 21:00', isOpen: true, games: ['mtg', 'ygo'], seats: '6 โต๊ะ', extras: 'ขายซิงเกิล', next: 'ศ. 11 ธ.ค. 19:00 Friday Night' },
-];
-
-const toggles = [
-  { key: 'tables', label: 'มีโต๊ะเล่น' },
-  { key: 'buys', label: 'รับซื้อการ์ด' },
-  { key: 'singles', label: 'ขายซิงเกิล' },
-] as const;
-
-type ToggleKey = (typeof toggles)[number]['key'];
-
-function Pin({ x, y, selected }: { x: number; y: number; selected?: boolean }) {
-  // Pin tip sits at (x, y).
-  return selected ? (
-    <g>
-      <path d={`M${x} ${y}s-13-11-13-21a13 13 0 0 1 26 0c0 10-13 21-13 21z`} fill="#C8F25A" />
-      <circle cx={x} cy={y - 21} r="4.5" fill="#141A05" />
-    </g>
-  ) : (
-    <g>
-      <path d={`M${x} ${y}s-11-9-11-18a11 11 0 0 1 22 0c0 9-11 18-11 18z`} fill="#EEF0F4" />
-      <circle cx={x} cy={y - 18} r="4" fill="#0F1218" />
-    </g>
-  );
-}
+const PAGE_SIZE = 30;
 
 export function Gyms() {
-  const [view, setView] = useState<'map' | 'list'>('map');
-  const [filters, setFilters] = useState<Record<ToggleKey, boolean>>({ tables: true, buys: false, singles: false });
+  const [query, setQuery] = useState('');
+  const [game, setGame] = useState<GameKey | ''>('');
+  const [province, setProvince] = useState('');
+  const [hostsOnly, setHostsOnly] = useState(false);
+  const [shown, setShown] = useState(PAGE_SIZE);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return SHOPS.filter(
+      (s) =>
+        (!game || s.games.includes(game)) &&
+        (!province || s.province === province) &&
+        (!hostsOnly || s.hostsEvents) &&
+        (!q || `${s.name} ${s.address} ${s.province ?? ''}`.toLowerCase().includes(q)),
+    );
+  }, [query, game, province, hostsOnly]);
+
+  // Any filter change starts the list from the top again.
+  const resetPage = () => setShown(PAGE_SIZE);
 
   return (
     <div className="screen gyms">
       <header className="gyms__header">
         <h1 className="page-title gyms__title">ค้นหาร้าน</h1>
-        <div role="group" aria-label="มุมมอง" className="view-switch">
-          <button aria-pressed={view === 'map'} onClick={() => setView('map')}>
-            <Icon name="map" size={16} />แผนที่
-          </button>
-          <button aria-pressed={view === 'list'} onClick={() => setView('list')}>
-            <Icon name="list" size={16} />รายการ
-          </button>
-        </div>
       </header>
 
       <div className="gyms__pad">
         <label className="search">
           <Icon name="search" />
-          <input type="search" aria-label="ค้นหาร้าน" placeholder="ชื่อร้าน เขต หรือสถานี" />
+          <input
+            type="search"
+            aria-label="ค้นหาร้าน"
+            placeholder="ชื่อร้าน เขต หรือจังหวัด"
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); resetPage(); }}
+          />
         </label>
       </div>
 
       <div role="group" aria-label="ตัวกรอง" className="gyms__filters">
-        <button className="filter">เกม: Pokémon<Icon name="chevronDown" size={14} strokeWidth={2} /></button>
-        <button className="filter">กรุงเทพฯ · ทุกเขต<Icon name="chevronDown" size={14} strokeWidth={2} /></button>
-        {toggles.map((t) => (
-          <button
-            key={t.key}
-            className="filter"
-            aria-pressed={filters[t.key]}
-            onClick={() => setFilters((f) => ({ ...f, [t.key]: !f[t.key] }))}
-          >
-            {filters[t.key] && <Icon name="check" size={14} strokeWidth={2.4} />}
-            {t.label}
-          </button>
-        ))}
+        <label className={`filter filter--select${game ? ' is-active' : ''}`}>
+          <select aria-label="เกม" value={game} onChange={(e) => { setGame(e.target.value as GameKey | ''); resetPage(); }}>
+            <option value="">เกม: ทุกเกม</option>
+            {SHOP_GAMES.map((g) => <option key={g} value={g}>เกม: {GAMES[g].name}</option>)}
+          </select>
+          <Icon name="chevronDown" size={14} strokeWidth={2} />
+        </label>
+        <label className={`filter filter--select${province ? ' is-active' : ''}`}>
+          <select aria-label="จังหวัด" value={province} onChange={(e) => { setProvince(e.target.value); resetPage(); }}>
+            <option value="">ทุกจังหวัด</option>
+            {PROVINCES.map((p) => <option key={p.name} value={p.name}>{p.name} ({p.count})</option>)}
+          </select>
+          <Icon name="chevronDown" size={14} strokeWidth={2} />
+        </label>
+        <button className="filter" aria-pressed={hostsOnly} onClick={() => { setHostsOnly((v) => !v); resetPage(); }}>
+          {hostsOnly && <Icon name="check" size={14} strokeWidth={2.4} />}
+          จัดแข่งในร้าน
+        </button>
       </div>
 
-      {view === 'map' && (
-        <div className="gyms__map">
-          <svg viewBox="0 0 350 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="แผนที่ร้านใกล้คุณ 4 ร้าน">
-            <path d="M-10 70 C80 60 150 110 360 90" stroke="#232A36" strokeWidth="14" fill="none" />
-            <path d="M120 -10 C130 80 100 160 140 260" stroke="#232A36" strokeWidth="10" fill="none" />
-            <path d="M-10 190 L360 170" stroke="#1E2430" strokeWidth="8" fill="none" />
-            <path d="M250 -10 L230 260" stroke="#1E2430" strokeWidth="6" fill="none" />
-            <path d="M0 130 C90 140 200 120 360 140" stroke="#1C3A4A" strokeWidth="18" fill="none" opacity="0.7" />
-            <circle cx="168" cy="118" r="26" fill="#4FB3FF" opacity="0.12" />
-            <circle cx="168" cy="118" r="7" fill="#4FB3FF" stroke="#0F1218" strokeWidth="3" />
-            <Pin x={96} y={92} selected />
-            <Pin x={226} y={66} />
-            <Pin x={268} y={186} />
-            <Pin x={60} y={214} />
-          </svg>
-          <div className="gyms__map-label">โต๊ะกลาง สามย่าน · 1.2 กม.</div>
-          <button className="icon-btn gyms__locate" aria-label="ไปยังตำแหน่งของฉัน"><Icon name="locate" /></button>
+      <section className="gyms__summary" aria-label="ภาพรวมร้านการ์ดเกมในประเทศไทย">
+        <span className="gyms__summary-label">ร้านการ์ดเกมในประเทศไทย</span>
+        <div className="gyms__summary-main">
+          <span className="gyms__summary-number">{SHOPS.length}</span>
+          <span className="gyms__summary-unit">ร้าน · {PROVINCES.length} จังหวัด</span>
         </div>
-      )}
+        <dl className="gyms__summary-games">
+          {SHOP_GAMES.map((g) => (
+            <div key={g}>
+              <dt><span style={{ background: GAMES[g].color }} />{GAMES[g].name}</dt>
+              <dd>{GAME_COUNTS[g]}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="gyms__summary-note">รวมจากรายชื่อร้านที่ค่ายการ์ดเกมรับรอง ยืนยันล่าสุดปี 2024-2026 ร้านหนึ่งอาจรองรับหลายเกม</p>
+      </section>
 
       <div className="gyms__count">
-        <span>พบ <strong>{gyms.length}</strong> ร้าน เรียงตามระยะทาง</span>
-        <button>เปลี่ยนการเรียง</button>
+        <span>พบ <strong>{results.length}</strong> ร้าน เรียงตามจังหวัด</span>
       </div>
 
       <div className="gyms__list">
-        {gyms.map((g) => (
-          <Link key={g.id} to={`/gyms/${g.id}`} className="card gym-card">
+        {results.length === 0 && <p className="gyms__empty">ไม่พบร้านที่ตรงกับตัวกรอง</p>}
+        {results.slice(0, shown).map((s) => (
+          <Link key={s.id} to={`/gyms/${encodeURIComponent(s.id)}`} className="card gym-card">
             <div className="gym-card__top">
               <div className="gym-card__thumb stripes" aria-hidden="true" />
               <div className="gym-card__info">
-                <span className="gym-card__name">{g.name}</span>
-                <span className="gym-card__area">{g.area} · {g.dist}</span>
-                <span className={`gym-card__open${g.isOpen ? '' : ' is-closed'}`}>{g.open}</span>
+                <span className="gym-card__name">{s.name}</span>
+                <span className="gym-card__area">{shopArea(s)}</span>
+                {s.hours && <span className="gym-card__open">เปิด {s.hours}</span>}
               </div>
               <Icon name="chevronRight" size={18} strokeWidth={2} className="gym-card__chevron" />
             </div>
             <div className="tag-row">
-              {g.games.map((key) => <GameTag key={key} game={key} />)}
-            </div>
-            <div className="gym-card__facts">
-              <span><Icon name="table" size={15} />{g.seats}</span>
-              <span>{g.extras}</span>
+              {s.games.map((key) => <GameTag key={key} game={key} />)}
             </div>
             <div className="gym-card__next">
-              <Icon name="calendar" size={15} />
-              <span className="muted">อีเวนต์ถัดไป</span>
-              <span className="gym-card__next-text">{g.next}</span>
+              {s.hostsEvents ? (
+                <>
+                  <Icon name="calendar" size={15} />
+                  <span className="gym-card__next-text">จัดแข่งในร้าน</span>
+                </>
+              ) : (
+                <span className="muted">ยังไม่มีข้อมูลการจัดแข่ง</span>
+              )}
+              <span className="gym-card__verified">ยืนยันล่าสุด {s.verified}</span>
             </div>
           </Link>
         ))}
+        {shown < results.length && (
+          <button className="btn btn--surface gyms__more" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+            แสดงเพิ่ม (เหลืออีก {results.length - shown} ร้าน)
+          </button>
+        )}
       </div>
 
       <BottomNav />
