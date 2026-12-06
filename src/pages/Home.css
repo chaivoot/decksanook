@@ -289,3 +289,10 @@
   color: var(--accent);
   font-weight: 600;
 }
+
+.home__empty--flush {
+  margin: 0;
+}
+img.news-card__thumb {
+  object-fit: cover;
+}

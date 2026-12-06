@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar } from '../components/Avatar';
 import { BottomNav } from '../components/BottomNav';
@@ -7,7 +7,8 @@ import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { RankRow, type RankEntry } from '../components/RankRow';
 import { GAMES, type GameKey } from '../data/games';
-import { PROVINCES, SHOPS } from '../data/shops';
+import { provinceCounts, useShops, type NewsItem, type ShopEvent } from '../data/shops';
+import { api, formatDate, formatDay, formatTime } from '../lib/api';
 import './Home.css';
 
 const gameFilters: GameKey[] = ['pkm', 'op', 'dg', 'ygo', 'ua'];
@@ -37,7 +38,36 @@ const news: { cat: string; game: GameKey; title: string; when: string }[] = [
 
 export function Home() {
   const [game, setGame] = useState<GameKey | null>(null);
-  const shownEvents = game ? events.filter((e) => e.game === game) : events;
+  const { shops, live } = useShops();
+  const [liveEvents, setLiveEvents] = useState<ShopEvent[]>([]);
+  const [liveNews, setLiveNews] = useState<NewsItem[]>([]);
+
+  useEffect(() => {
+    if (!live) return;
+    let alive = true;
+    api<ShopEvent[]>('/events').then((e) => alive && setLiveEvents(e)).catch(() => undefined);
+    api<NewsItem[]>('/news?limit=5').then((n) => alive && setLiveNews(n)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [live]);
+
+  // With the backend set up, events and news come from the database; until
+  // then the page shows the design's sample content.
+  const eventCards = live
+    ? liveEvents.map((e) => ({
+        key: String(e.id), to: `/gyms/${encodeURIComponent(e.shopId)}`, game: e.game, day: formatDay(e.startsAt), time: formatTime(e.startsAt),
+        title: e.title, sub: [e.shopName, e.shopProvince].filter(Boolean).join(' · '),
+        foot: [e.format, e.capacity ? `รับ ${e.capacity} คน` : ''].filter(Boolean).join(' · '), fee: e.fee,
+      }))
+    : events.map((e) => ({
+        key: e.title, to: '/event', game: e.game, day: e.day, time: e.time, title: e.title, sub: `${e.gym} · ${e.dist}`,
+        foot: `${e.format} · สมัครแล้ว ${e.seats}`, fee: e.fee,
+      }));
+  const shownEvents = game ? eventCards.filter((e) => e.game === game) : eventCards;
+  const newsCards = live
+    ? liveNews.map((n) => ({ key: String(n.id), to: `/news/${n.id}`, cat: n.category, game: n.game, title: n.title, when: formatDate(n.publishedAt), imageUrl: n.imageUrl }))
+    : news.map((n) => ({ key: n.title, to: '/', cat: n.cat, game: n.game as GameKey | null, title: n.title, when: n.when, imageUrl: null as string | null }));
 
   return (
     <div className="screen screen--dotted home">
@@ -60,7 +90,7 @@ export function Home() {
         </label>
         <Link to="/gyms" className="home__shops">
           <Icon name="pin" size={18} />
-          <span>ร้านการ์ดเกม <strong>{SHOPS.length}</strong> ร้าน ใน <strong>{PROVINCES.length}</strong> จังหวัด</span>
+          <span>ร้านการ์ดเกม <strong>{shops.length}</strong> ร้าน ใน <strong>{provinceCounts(shops).length}</strong> จังหวัด</span>
           <Icon name="chevronRight" size={16} strokeWidth={2} />
         </Link>
       </section>
@@ -78,24 +108,24 @@ export function Home() {
       <section className="home__block">
         <div className="section-head home__pad">
           <h2 className="section-title">อีเวนต์ใกล้คุณ</h2>
-          <Link to="/event" className="section-link">ดูทั้งหมด</Link>
+          {!live && <Link to="/event" className="section-link">ดูทั้งหมด</Link>}
         </div>
         {shownEvents.length === 0 ? (
-          <p className="home__empty">ยังไม่มีอีเวนต์ของเกมนี้ใกล้คุณ</p>
+          <p className="home__empty">{game ? 'ยังไม่มีอีเวนต์ของเกมนี้' : 'ยังไม่มีอีเวนต์ที่กำลังจะมาถึง'}</p>
         ) : (
           <div className="hscroll home__events">
             {shownEvents.map((e) => (
-              <Link key={e.title} to="/event" className="card event-card">
+              <Link key={e.key} to={e.to} className="card event-card">
                 <div className="event-card__top">
                   <GameTag game={e.game} />
                   <span className="event-card__when">{e.day} · {e.time}</span>
                 </div>
                 <div className="event-card__body">
                   <span className="event-card__title">{e.title}</span>
-                  <span className="event-card__gym">{e.gym} · {e.dist}</span>
+                  <span className="event-card__gym">{e.sub}</span>
                 </div>
                 <div className="event-card__foot">
-                  <span>{e.format} · สมัครแล้ว <strong>{e.seats}</strong></span>
+                  <span>{e.foot}</span>
                   <strong>{e.fee}</strong>
                 </div>
               </Link>
@@ -146,16 +176,19 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <h2 className="section-title">ข่าวล่าสุด</h2>
-          <Link to="/" className="section-link">ข่าวทั้งหมด</Link>
+          {!live && <Link to="/" className="section-link">ข่าวทั้งหมด</Link>}
         </div>
         <div className="home__news">
-          {news.map((n) => (
-            <Link key={n.title} to="/" className="card news-card">
-              <div className="news-card__thumb stripes" aria-hidden="true" />
+          {newsCards.length === 0 && <p className="home__empty home__empty--flush">ยังไม่มีข่าว</p>}
+          {newsCards.map((n) => (
+            <Link key={n.key} to={n.to} className="card news-card">
+              {n.imageUrl
+                ? <img className="news-card__thumb" src={n.imageUrl} alt="" loading="lazy" />
+                : <div className="news-card__thumb stripes" aria-hidden="true" />}
               <div className="news-card__body">
                 <div className="news-card__meta">
                   <span>{n.cat}</span>
-                  <span style={{ color: GAMES[n.game].color }}>{GAMES[n.game].name}</span>
+                  {n.game && <span style={{ color: GAMES[n.game].color }}>{GAMES[n.game].name}</span>}
                 </div>
                 <span className="news-card__title">{n.title}</span>
                 <span className="section-note">{n.when}</span>

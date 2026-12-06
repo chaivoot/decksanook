@@ -4,12 +4,16 @@ import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
 import { GAMES, type GameKey } from '../data/games';
-import { GAME_COUNTS, PROVINCES, SHOP_GAMES, SHOPS, shopArea } from '../data/shops';
+import { ShopCover } from '../components/ShopCover';
+import { gameCounts, provinceCounts, shopArea, useShops } from '../data/shops';
 import './Gyms.css';
 
 const PAGE_SIZE = 30;
 
 export function Gyms() {
+  const { shops: SHOPS } = useShops();
+  const PROVINCES = useMemo(() => provinceCounts(SHOPS), [SHOPS]);
+  const GAME_COUNTS = useMemo(() => gameCounts(SHOPS), [SHOPS]);
   const [query, setQuery] = useState('');
   const [game, setGame] = useState<GameKey | ''>('');
   const [province, setProvince] = useState('');
@@ -25,7 +29,7 @@ export function Gyms() {
         (!hostsOnly || s.hostsEvents) &&
         (!q || `${s.name} ${s.address} ${s.province ?? ''}`.toLowerCase().includes(q)),
     );
-  }, [query, game, province, hostsOnly]);
+  }, [SHOPS, query, game, province, hostsOnly]);
 
   // Any filter change starts the list from the top again.
   const resetPage = () => setShown(PAGE_SIZE);
@@ -53,7 +57,7 @@ export function Gyms() {
         <label className={`filter filter--select${game ? ' is-active' : ''}`}>
           <select aria-label="เกม" value={game} onChange={(e) => { setGame(e.target.value as GameKey | ''); resetPage(); }}>
             <option value="">เกม: ทุกเกม</option>
-            {SHOP_GAMES.map((g) => <option key={g} value={g}>เกม: {GAMES[g].name}</option>)}
+            {GAME_COUNTS.map(({ game: g }) => <option key={g} value={g}>เกม: {GAMES[g].name}</option>)}
           </select>
           <Icon name="chevronDown" size={14} strokeWidth={2} />
         </label>
@@ -77,14 +81,14 @@ export function Gyms() {
           <span className="gyms__summary-unit">ร้าน · {PROVINCES.length} จังหวัด</span>
         </div>
         <dl className="gyms__summary-games">
-          {SHOP_GAMES.map((g) => (
+          {GAME_COUNTS.map(({ game: g, count }) => (
             <div key={g}>
               <dt><span style={{ background: GAMES[g].color }} />{GAMES[g].name}</dt>
-              <dd>{GAME_COUNTS[g]}</dd>
+              <dd>{count}</dd>
             </div>
           ))}
         </dl>
-        <p className="gyms__summary-note">รวมจากรายชื่อร้านที่ค่ายการ์ดเกมรับรอง ยืนยันล่าสุดปี 2024-2026 ร้านหนึ่งอาจรองรับหลายเกม</p>
+        <p className="gyms__summary-note">เริ่มต้นจากรายชื่อร้านที่ค่ายการ์ดเกมรับรอง และอัปเดตโดยร้านและทีมงาน ร้านหนึ่งอาจรองรับหลายเกม</p>
       </section>
 
       <div className="gyms__count">
@@ -96,7 +100,7 @@ export function Gyms() {
         {results.slice(0, shown).map((s) => (
           <Link key={s.id} to={`/gyms/${encodeURIComponent(s.id)}`} className="card gym-card">
             <div className="gym-card__top">
-              <div className="gym-card__thumb stripes" aria-hidden="true" />
+              <div className="gym-card__thumb"><ShopCover shop={s} monogramSize={18} /></div>
               <div className="gym-card__info">
                 <span className="gym-card__name">{s.name}</span>
                 <span className="gym-card__area">{shopArea(s)}</span>
@@ -116,7 +120,7 @@ export function Gyms() {
               ) : (
                 <span className="muted">ยังไม่มีข้อมูลการจัดแข่ง</span>
               )}
-              <span className="gym-card__verified">ยืนยันล่าสุด {s.verified}</span>
+              {s.verified && <span className="gym-card__verified">ยืนยันล่าสุด {s.verified}</span>}
             </div>
           </Link>
         ))}

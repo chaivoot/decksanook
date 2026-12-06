@@ -38,7 +38,7 @@ export function Profile() {
     <div className="screen profile">
       <header className="profile__header">
         <button className="icon-btn" aria-label="แชร์โปรไฟล์"><Icon name="share" /></button>
-        <button className="icon-btn" aria-label="ตั้งค่า"><Icon name="sliders" /></button>
+        <Link to="/admin" className="icon-btn" aria-label="ระบบหลังบ้าน"><Icon name="sliders" /></Link>
       </header>
 
       <section className="profile__identity">

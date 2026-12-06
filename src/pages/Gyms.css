@@ -179,6 +179,7 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
+  overflow: hidden;
 }
 .gym-card__info {
   flex: 1;

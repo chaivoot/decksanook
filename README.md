@@ -44,3 +44,33 @@ npm run dev
 A shop is included only if an official list from 2024 or later names it. Only fields a source states are stored; `verified` is the year of the latest listing. Shops the Pokémon site marks as terminated are left out. Board-game shops stay only when there is clear evidence of organised card play: they host official in-store events, appear on two or more games' lists, or name card games in the shop name. Digimon and current Yu-Gi-Oh! lists were not available online, so those games are under-represented.
 
 Events, players, rankings and news are still sample data defined in each page, and the shop names inside them are fictional.
+
+## Back office
+
+The site has a small API (`api/index.ts`, one Vercel function) backed by Neon Postgres and Vercel Blob.
+Without it the public pages still work from the bundled `src/data/shops.json`.
+
+Environment variables (set in Vercel → Project → Settings → Environment Variables):
+
+| Name | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled connection string |
+| `AUTH_SECRET` | Random string, 16+ characters, signs login cookies |
+| `SETUP_TOKEN` | 12+ characters, required once on `/admin/setup` |
+| `BLOB_READ_WRITE_TOKEN` | Added automatically when a Vercel Blob store is connected |
+
+First run: deploy, open `/admin/setup`, enter the setup token and the first admin account.
+This creates the tables and imports the bundled shops (existing rows are never overwritten).
+
+- `/admin` – admins manage every shop, events, news and ownership requests; shop owners manage only their approved shops and events.
+- `/login` – sign in or register. Owners request access from a shop page; an admin approves it.
+
+Local development needs a Postgres database:
+
+```bash
+DATABASE_URL=postgres://... AUTH_SECRET=... SETUP_TOKEN=... npm run dev:api
+```
+
+```bash
+npm run dev
+```

@@ -9,6 +9,11 @@ import { Confirm } from './pages/Confirm';
 import { Rankings } from './pages/Rankings';
 import { Profile } from './pages/Profile';
 import { ShopAdmin } from './pages/ShopAdmin';
+import { Admin } from './pages/Admin';
+import { Login } from './pages/Login';
+import { News } from './pages/News';
+import { Setup } from './pages/Setup';
+import { AuthProvider } from './lib/auth';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -20,7 +25,7 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <>
+    <AuthProvider>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -32,8 +37,12 @@ export function App() {
         <Route path="/rankings" element={<Rankings />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/shop" element={<ShopAdmin />} />
+        <Route path="/news/:newsId" element={<News />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/setup" element={<Setup />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </>
+    </AuthProvider>
   );
 }

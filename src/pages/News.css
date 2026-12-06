@@ -1,0 +1,34 @@
+.news__header {
+  padding: 14px 10px 0;
+}
+.news__article {
+  padding: 8px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.news__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.news__title {
+  font-size: 26px;
+  line-height: 1.3;
+}
+.news__image {
+  width: 100%;
+  border-radius: 14px;
+}
+.news__body {
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.news__missing {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
