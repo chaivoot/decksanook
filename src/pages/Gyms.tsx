@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
 import { GAMES, type GameKey } from '../data/games';
 import { ShopCover } from '../components/ShopCover';
+import { ShopSearch } from '../components/ShopSearch';
 import { gameCounts, provinceCounts, shopArea, useShops } from '../data/shops';
 import './Gyms.css';
 
@@ -14,9 +15,10 @@ export function Gyms() {
   const { shops: SHOPS } = useShops();
   const PROVINCES = useMemo(() => provinceCounts(SHOPS), [SHOPS]);
   const GAME_COUNTS = useMemo(() => gameCounts(SHOPS), [SHOPS]);
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
   const [game, setGame] = useState<GameKey | ''>('');
-  const [province, setProvince] = useState('');
+  const [province, setProvince] = useState(params.get('province') ?? '');
   const [hostsOnly, setHostsOnly] = useState(false);
   const [shown, setShown] = useState(PAGE_SIZE);
 
@@ -41,16 +43,13 @@ export function Gyms() {
       </header>
 
       <div className="gyms__pad">
-        <label className="search">
-          <Icon name="search" />
-          <input
-            type="search"
-            aria-label="ค้นหาร้าน"
-            placeholder="ชื่อร้าน เขต หรือจังหวัด"
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); resetPage(); }}
-          />
-        </label>
+        <ShopSearch
+          shops={SHOPS}
+          value={query}
+          onChange={(v) => { setQuery(v); resetPage(); }}
+          onPickProvince={(p) => { setProvince(p); setQuery(''); resetPage(); }}
+          onSubmit={() => undefined}
+        />
       </div>
 
       <div role="group" aria-label="ตัวกรอง" className="gyms__filters">

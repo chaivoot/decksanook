@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { dbConfigured, q } from './_lib/db.js';
 import { SCHEMA } from './_lib/schema.js';
+import { tournamentRoutes } from './_lib/tournament.js';
 import {
   type Ctx, GAME_KEYS, HttpError, checkPassword, currentUser, games, hashPassword, imageUrl, readBody,
   requireAdmin, requireShopAccess, requireUser, safeEqual, setSession, slugify, str,
@@ -345,7 +346,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     res.end(JSON.stringify(data));
   };
   try {
-    for (const [m, pattern, fn] of routes) {
+    for (const [m, pattern, fn] of [...routes, ...tournamentRoutes]) {
       const match = m === method ? pattern.exec(route) : null;
       if (!match) continue;
       if (route !== 'status' && !dbConfigured()) throw new HttpError(503, 'ยังไม่ได้เชื่อมฐานข้อมูล (DATABASE_URL)');

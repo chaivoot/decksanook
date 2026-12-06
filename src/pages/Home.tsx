@@ -5,6 +5,7 @@ import { BottomNav } from '../components/BottomNav';
 import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
+import { ShopSearch } from '../components/ShopSearch';
 import { RankRow, type RankEntry } from '../components/RankRow';
 import { GAMES, type GameKey } from '../data/games';
 import { provinceCounts, useShops, type NewsItem, type ShopEvent } from '../data/shops';
@@ -38,6 +39,7 @@ const news: { cat: string; game: GameKey; title: string; when: string }[] = [
 
 export function Home() {
   const [game, setGame] = useState<GameKey | null>(null);
+  const [search, setSearch] = useState('');
   const { shops, live } = useShops();
   const [liveEvents, setLiveEvents] = useState<ShopEvent[]>([]);
   const [liveNews, setLiveNews] = useState<NewsItem[]>([]);
@@ -84,10 +86,7 @@ export function Home() {
 
       <section className="home__hero">
         <h1 className="page-title home__title">คืนนี้ไปเล่นร้านไหนดี?</h1>
-        <label className="search">
-          <Icon name="search" />
-          <input type="search" aria-label="ค้นหา" placeholder="ค้นหาร้าน อีเวนต์ หรือผู้เล่น" />
-        </label>
+        <ShopSearch shops={shops} value={search} onChange={setSearch} placeholder="ค้นหาร้าน เขต หรือจังหวัด" />
         <Link to="/gyms" className="home__shops">
           <Icon name="pin" size={18} />
           <span>ร้านการ์ดเกม <strong>{shops.length}</strong> ร้าน ใน <strong>{provinceCounts(shops).length}</strong> จังหวัด</span>
