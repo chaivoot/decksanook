@@ -44,7 +44,7 @@ export function Login() {
       <form className="login__form" onSubmit={submit}>
         <Logo />
         <h1 className="page-title login__title">{mode === 'login' ? 'เข้าสู่ระบบ' : 'สมัครบัญชี'}</h1>
-        <p className="login__lead">สำหรับเจ้าของร้านและทีมงานที่ดูแลข้อมูลร้าน อีเวนต์ และข่าว</p>
+        <p className="login__lead">ผู้เล่นใช้สมัครแข่งและเก็บแต้ม ranking ส่วนเจ้าของร้านใช้ดูแลข้อมูลร้านและจัดงานแข่ง</p>
         {mode === 'register' && (
           <label className="field">ชื่อที่แสดง
             <input className="input" value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="name" required maxLength={80} />

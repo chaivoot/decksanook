@@ -47,37 +47,6 @@
 .home__games {
   gap: 8px;
 }
-.game-chip {
-  flex: none;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.game-chip[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-.game-chip:first-child {
-  padding: 0 16px;
-}
-.game-chip__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-.game-chip[aria-pressed='true'] .game-chip__dot {
-  background: var(--on-accent) !important;
-}
-
 .home__block {
   display: flex;
   flex-direction: column;

@@ -184,3 +184,4 @@ a.gym__contact:hover {
   font-size: 13px;
   font-weight: 600;
 }
+a.schedule-row { color: var(--text); }

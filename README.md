@@ -15,15 +15,17 @@ npm run dev
 
 | Route | Screen |
 | --- | --- |
-| `/` | Home |
-| `/gyms` | Gym search |
-| `/gyms/:gymId` | Gym page |
-| `/event` | Live event |
-| `/event/report` | Report a result (winner submits) |
-| `/event/confirm` | Confirm a result (opponent's view) |
-| `/rankings` | Rankings |
-| `/profile` | Player profile |
-| `/shop` | Shop dashboard (desktop) |
+| `/` | Home: shop search with suggestions, events, weekly ranking, news |
+| `/gyms`, `/gyms/:id` | Shop list and shop page |
+| `/event`, `/event/:id` | Events list; event page with registration, pairings and standings |
+| `/match/:id` | A player's match: report the result, confirm it, or flag it for staff |
+| `/rankings` | Ranking by week, month or all time, per game and shop |
+| `/profile`, `/players/:id` | Player profile, badges and history |
+| `/news/:id` | News article |
+| `/login` | Sign in or register |
+| `/admin` | Back office (shops, events, news, ownership requests) |
+| `/admin/events/:id` | Staff control room for running an event |
+| `/admin/setup` | One-time database setup |
 
 ## Structure
 
@@ -74,3 +76,12 @@ DATABASE_URL=postgres://... AUTH_SECRET=... SETUP_TOKEN=... npm run dev:api
 ```bash
 npm run dev
 ```
+
+## Tournaments
+
+Players register on an event page. Shop staff start the event from `/admin/events/:id`, which closes
+registration and creates Swiss pairings (`api/_lib/swiss.ts`). The winner reports the result, the
+opponent confirms or disputes it, and staff can set any result directly. Once every table of a round
+is confirmed, staff pair the next round or finish the event.
+
+Ranking points come only from confirmed matches: win 2, draw 1, plus 3 for each event attended.

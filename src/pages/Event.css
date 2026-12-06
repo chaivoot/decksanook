@@ -228,3 +228,19 @@
   color: var(--text);
   font-weight: 600;
 }
+
+.event__manage {
+  margin: 0 16px 14px;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+  gap: 8px;
+}
+.event__meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.standings__row {
+  color: var(--text);
+}

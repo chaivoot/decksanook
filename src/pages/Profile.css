@@ -165,3 +165,21 @@
   font-weight: 700;
   color: var(--accent);
 }
+
+.profile__identity--empty {
+  padding-top: 96px;
+  gap: 14px;
+}
+.profile__login {
+  margin-top: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.profile__logout {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}

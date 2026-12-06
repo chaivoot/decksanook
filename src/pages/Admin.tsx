@@ -284,6 +284,11 @@ function EventsTab({ isAdmin, allowedIds }: { isAdmin: boolean; allowedIds: stri
             </select>
           </Field>
         )}
+        {form.id && (
+          <div className="admin-form__wide">
+            <Link to={`/admin/events/${form.id}`} className="btn btn--surface admin-btn">คุมงานแข่ง: ผู้สมัคร จับคู่ และผลแข่ง</Link>
+          </div>
+        )}
         <FormFooter busy={busy} error={error} saved={false} onCancel={() => { setForm(null); setError(''); }} onDelete={form.id ? remove : undefined} />
       </form>
     );

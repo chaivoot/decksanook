@@ -148,7 +148,7 @@ export function Gym() {
         ) : (
           <div className="list-card">
             {events.map((e) => (
-              <div key={e.id} className="list-row schedule-row">
+              <Link key={e.id} to={`/event/${e.id}`} className="list-row schedule-row">
                 <div className="schedule-row__when">
                   <span className="schedule-row__day">{formatDay(e.startsAt)}</span>
                   <span className="schedule-row__time">{formatTime(e.startsAt)}</span>
@@ -160,7 +160,7 @@ export function Gym() {
                   </span>
                 </div>
                 <span className="schedule-row__fee">{e.fee}</span>
-              </div>
+              </Link>
             ))}
           </div>
         )}

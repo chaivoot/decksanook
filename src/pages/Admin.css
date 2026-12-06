@@ -196,3 +196,47 @@ a.admin-btn {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Running an event */
+.run-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.run-start .field {
+  width: 140px;
+}
+.run-table {
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.run-table__no {
+  flex: none;
+  min-width: 34px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--muted);
+}
+.run-table__names {
+  flex: 1;
+  min-width: 160px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.run-resolve {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.run-resolve .admin-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}

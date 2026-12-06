@@ -6,6 +6,7 @@ import { GameTag } from '../components/GameTag';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { ShopSearch } from '../components/ShopSearch';
+import type { RankRowData } from '../lib/tournament';
 import { RankRow, type RankEntry } from '../components/RankRow';
 import { GAMES, type GameKey } from '../data/games';
 import { provinceCounts, useShops, type NewsItem, type ShopEvent } from '../data/shops';
@@ -43,6 +44,7 @@ export function Home() {
   const { shops, live } = useShops();
   const [liveEvents, setLiveEvents] = useState<ShopEvent[]>([]);
   const [liveNews, setLiveNews] = useState<NewsItem[]>([]);
+  const [liveRanks, setLiveRanks] = useState<RankRowData[]>([]);
 
   useEffect(() => {
     if (!live) return;
@@ -54,11 +56,29 @@ export function Home() {
     };
   }, [live]);
 
+  useEffect(() => {
+    if (!live) return;
+    let alive = true;
+    api<RankRowData[]>(`/rankings?period=week&limit=5${game ? `&game=${game}` : ''}`).then((r) => alive && setLiveRanks(r)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [live, game]);
+
+  const gameLabel = game ? GAMES[game].name.toUpperCase() : 'ทุกเกม';
+  const rankRows: RankEntry[] = live
+    ? liveRanks.slice(0, 5).map((r, n) => ({ no: n + 1, name: r.name, gym: r.shop ?? '', pts: r.points, to: `/players/${r.userId}` }))
+    : ranks;
+  const leader = live
+    ? liveRanks[0] && { to: `/players/${liveRanks[0].userId}`, label: `GYM LEADER · ${gameLabel}`, shop: liveRanks[0].shop ?? '', name: liveRanks[0].name,
+        sub: `ชนะ ${liveRanks[0].wins} · ร่วม ${liveRanks[0].events} งานสัปดาห์นี้`, pts: liveRanks[0].points }
+    : { to: '/rankings', label: 'GYM LEADER · POKÉMON', shop: 'โต๊ะกลาง สามย่าน', name: 'ภูมิ', sub: '@phum.tcg · ครองตำแหน่ง 3 สัปดาห์ติด', pts: 42 };
+
   // With the backend set up, events and news come from the database; until
   // then the page shows the design's sample content.
   const eventCards = live
     ? liveEvents.map((e) => ({
-        key: String(e.id), to: `/gyms/${encodeURIComponent(e.shopId)}`, game: e.game, day: formatDay(e.startsAt), time: formatTime(e.startsAt),
+        key: String(e.id), to: `/event/${e.id}`, game: e.game, day: formatDay(e.startsAt), time: formatTime(e.startsAt),
         title: e.title, sub: [e.shopName, e.shopProvince].filter(Boolean).join(' · '),
         foot: [e.format, e.capacity ? `รับ ${e.capacity} คน` : ''].filter(Boolean).join(' · '), fee: e.fee,
       }))
@@ -107,7 +127,7 @@ export function Home() {
       <section className="home__block">
         <div className="section-head home__pad">
           <h2 className="section-title">อีเวนต์ใกล้คุณ</h2>
-          {!live && <Link to="/event" className="section-link">ดูทั้งหมด</Link>}
+          <Link to="/event" className="section-link">ดูทั้งหมด</Link>
         </div>
         {shownEvents.length === 0 ? (
           <p className="home__empty">{game ? 'ยังไม่มีอีเวนต์ของเกมนี้' : 'ยังไม่มีอีเวนต์ที่กำลังจะมาถึง'}</p>
@@ -133,38 +153,41 @@ export function Home() {
         )}
       </section>
 
+      {leader && (
       <section className="section">
         <h2 className="section-title">Gym Leader สัปดาห์นี้</h2>
-        <Link to="/profile" className="leader-card">
+        <Link to={leader.to} className="leader-card">
           <div className="leader-card__inner">
             <div className="leader-card__top">
-              <span className="leader-card__label">GYM LEADER · POKÉMON</span>
-              <span className="section-note">โต๊ะกลาง สามย่าน</span>
+              <span className="leader-card__label">{leader.label}</span>
+              <span className="section-note">{leader.shop}</span>
             </div>
             <div className="leader-card__main">
-              <Avatar initial="ภ" size={64} radius={16} fontSize={26} display>
+              <Avatar initial={leader.name.charAt(0)} size={64} radius={16} fontSize={26} display>
                 <span className="leader-card__cup"><Icon name="cup" size={15} strokeWidth={2.2} /></span>
               </Avatar>
               <div className="leader-card__who">
-                <span className="leader-card__name">ภูมิ</span>
-                <span className="leader-card__handle">@phum.tcg · ครองตำแหน่ง 3 สัปดาห์ติด</span>
+                <span className="leader-card__name">{leader.name}</span>
+                <span className="leader-card__handle">{leader.sub}</span>
               </div>
               <div className="leader-card__score">
-                <div className="leader-card__pts">42</div>
+                <div className="leader-card__pts">{leader.pts}</div>
                 <div className="section-note">แต้ม</div>
               </div>
             </div>
           </div>
         </Link>
       </section>
+      )}
 
       <section className="section">
         <div className="section-head section-head--center">
           <h2 className="section-title">Ranking สัปดาห์นี้</h2>
-          <span className="section-note">รีเซ็ตจันทร์ 00:00 · อีก 10 ชม.</span>
+          <span className="section-note">รีเซ็ตทุกจันทร์ 00:00</span>
         </div>
+        {rankRows.length === 0 && <p className="empty-note home__empty">ยังไม่มีผลแข่งสัปดาห์นี้ แต้มจะขึ้นเมื่อมีแมตช์ที่ยืนยันผล</p>}
         <div className="list-card">
-          {ranks.map((r) => <RankRow key={r.no} entry={r} />)}
+          {rankRows.map((r) => <RankRow key={r.no} entry={r} />)}
           <Link to="/rankings" className="home__all-ranks">
             ดู ranking ทั้งหมด
             <Icon name="chevronRight" size={16} strokeWidth={2} />

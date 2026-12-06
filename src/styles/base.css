@@ -592,3 +592,56 @@ textarea.input {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Game filter chips */
+.game-chip {
+  flex: none;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.game-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.game-chip:first-child {
+  padding: 0 16px;
+}
+.game-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.game-chip[aria-pressed='true'] .game-chip__dot {
+  background: var(--on-accent) !important;
+}
+
+.rank-row__wrap {
+  display: block;
+}
+a.rank-row,
+a.rank-row:hover {
+  color: var(--text);
+}
+.rank-row.is-me {
+  background: var(--accent-softer);
+}
+.empty-note {
+  margin: 0;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-dash);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
