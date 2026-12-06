@@ -90,6 +90,8 @@ const routes: [string, RegExp, Handler][] = [
       database: dbConfigured(),
       initialized,
       auth: Boolean(process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 16),
+      // Says why auth is off without revealing the value.
+      authIssue: !process.env.AUTH_SECRET ? 'missing' : process.env.AUTH_SECRET.length < 16 ? 'too-short' : null,
       uploads: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       setupToken: Boolean(process.env.SETUP_TOKEN),
     };

@@ -5,7 +5,7 @@ import { BUNDLED_SHOPS, loadShops } from '../data/shops';
 import { api, ApiError } from '../lib/api';
 import './Login.css';
 
-type Status = { database: boolean; initialized: boolean; auth: boolean; uploads: boolean; setupToken: boolean };
+type Status = { database: boolean; initialized: boolean; auth: boolean; uploads: boolean; setupToken: boolean; authIssue?: 'missing' | 'too-short' | null };
 
 const checks: { key: keyof Status; label: string; env: string }[] = [
   { key: 'database', label: 'ฐานข้อมูล Neon', env: 'DATABASE_URL' },
@@ -56,7 +56,7 @@ export function Setup() {
           <ul className="setup__checks">
             {checks.map((c) => (
               <li key={c.key} className={status[c.key] ? 'is-ok' : 'is-missing'}>
-                <span>{status[c.key] ? 'พร้อม' : 'ยังไม่ได้ตั้ง'}</span>{c.label} <code>{c.env}</code>
+                <span>{status[c.key] ? 'พร้อม' : c.key === 'auth' && status.authIssue === 'too-short' ? 'สั้นเกินไป (ต้อง 16 ตัวอักษรขึ้นไป)' : 'ยังไม่ได้ตั้ง'}</span>{c.label} <code>{c.env}</code>
               </li>
             ))}
           </ul>
