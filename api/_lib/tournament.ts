@@ -284,7 +284,9 @@ export const tournamentRoutes: [string, RegExp, Handler][] = [
   // ---------- Rankings and players ----------
   ['GET', /^rankings$/, async (c) => {
     const game = c.query.get('game');
+    // Rankings are per shop only; there is no combined ranking across shops.
     const shop = c.query.get('shop');
+    if (!shop) throw new HttpError(400, 'กรุณาเลือกร้าน');
     const since = periodStart(c.query.get('period'));
     const limit = Math.min(Math.max(Number(c.query.get('limit')) || 100, 1), 200);
     const rows = await q(

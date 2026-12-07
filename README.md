@@ -19,7 +19,7 @@ npm run dev
 | `/gyms`, `/gyms/:id` | Shop list and shop page |
 | `/event`, `/event/:id` | Events list; event page with registration, pairings and standings |
 | `/match/:id` | A player's match: report the result, confirm it, or flag it for staff |
-| `/rankings` | Ranking by week, month or all time, per game and shop |
+| `/rankings` | A shop's ranking by week, month or all time (rankings are per shop only) |
 | `/profile`, `/players/:id` | Player profile, badges and history |
 | `/decks/:id`, `/decks/new` | A deck and the deck editor |
 | `/news/:id` | News article |

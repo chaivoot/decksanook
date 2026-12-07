@@ -15,9 +15,7 @@ const periodNote: Record<Period, string> = {
   month: 'นับจากวันที่ 1 ของเดือนนี้',
   all: 'รวมทุกงานตั้งแต่เริ่มเก็บแต้ม',
 };
-const ALL = 'all';
-
-/** Rankings belong to a shop first; the combined ranking across shops is a secondary view. */
+/** Rankings always belong to one shop; there is no combined ranking across shops. */
 export function Rankings() {
   const { user } = useAuth();
   const { shops } = useShops();
@@ -31,24 +29,24 @@ export function Rankings() {
   const chosen = params.get('shop');
   // Without an explicit choice: the player's own shop, else the busiest one.
   const ready = Boolean(chosen) || (active !== null && (!user || me !== null));
-  const shop = chosen ?? me?.shops[0]?.id ?? active?.[0]?.shopId ?? ALL;
+  const shop = chosen ?? me?.shops[0]?.id ?? active?.[0]?.shopId ?? '';
   const setShop = (id: string) => setParams({ shop: id }, { replace: true });
 
   const shopOptions = (active ?? []).map((l) => ({ id: l.shopId, name: l.shopName }));
-  if (shop !== ALL && !shopOptions.some((o) => o.id === shop)) {
+  if (shop && !shopOptions.some((o) => o.id === shop)) {
     shopOptions.unshift({ id: shop, name: shops.find((s) => s.id === shop)?.name ?? shop });
   }
   const shopName = shopOptions.find((o) => o.id === shop)?.name;
 
-  const query = new URLSearchParams({ period, ...(game && { game }), ...(shop !== ALL && { shop }) });
-  const { data, error, loading } = useLoad<RankRowData[]>(ready ? `/rankings?${query}` : null, 30000);
+  const query = new URLSearchParams({ period, shop, ...(game && { game }) });
+  const { data, error, loading } = useLoad<RankRowData[]>(ready && shop ? `/rankings?${query}` : null, 30000);
 
   const rows = data ?? [];
   const hasPodium = rows.length >= 3;
   // Podium order on screen: 2nd, 1st, 3rd.
   const podium = hasPodium ? [
     { row: rows[1], label: '#2', height: 196 },
-    { row: rows[0], label: shop === ALL ? '#1' : '#1 GYM LEADER', height: 232, first: true },
+    { row: rows[0], label: '#1 GYM LEADER', height: 232, first: true },
     { row: rows[2], label: '#3', height: 180 },
   ] : [];
   const rest = hasPodium ? rows.slice(3) : rows;
@@ -60,8 +58,8 @@ export function Rankings() {
   return (
     <div className="screen rankings">
       <header className="rankings__header">
-        <h1 className="page-title rankings__title">{shop === ALL ? 'Ranking รวมทุกร้าน' : 'Ranking ประจำร้าน'}</h1>
-        {shop !== ALL && shopName && <Link to={`/gyms/${encodeURIComponent(shop)}`} className="rankings__shop">{shopName}</Link>}
+        <h1 className="page-title rankings__title">Ranking ประจำร้าน</h1>
+        {shop && shopName && <Link to={`/gyms/${encodeURIComponent(shop)}`} className="rankings__shop">{shopName}</Link>}
         <div role="tablist" aria-label="ช่วงเวลา" className="period-switch">
           {PERIODS.map(([key, label]) => (
             <button key={key} role="tab" aria-selected={period === key} onClick={() => setPeriod(key)}>{label}</button>
@@ -71,8 +69,8 @@ export function Rankings() {
 
       <div className="rankings__filters">
         <select className="rankings__select rankings__select--shop" aria-label="ร้าน" value={shop} onChange={(e) => setShop(e.target.value)}>
+          {shopOptions.length === 0 && <option value="">ยังไม่มีร้านที่มีผลแข่ง</option>}
           {shopOptions.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-          <option value={ALL}>รวมทุกร้าน</option>
         </select>
         <select className="rankings__select" aria-label="เกม" value={game} onChange={(e) => setGame(e.target.value as GameKey | '')}>
           <option value="">ทุกเกม</option>
@@ -87,7 +85,7 @@ export function Rankings() {
 
       {(error || (ready && !loading && rows.length === 0)) && (
         <div className="section">
-          <p className="empty-note">{error || (shop === ALL ? 'ยังไม่มีผลแข่งในช่วงนี้ แต้มจะขึ้นทันทีเมื่อมีแมตช์ที่ยืนยันผลแล้ว' : 'ร้านนี้ยังไม่มีผลแข่งในช่วงนี้ ลองเปลี่ยนช่วงเวลา หรือเลือกร้านอื่น')}</p>
+          <p className="empty-note">{error || (shop ? 'ร้านนี้ยังไม่มีผลแข่งในช่วงนี้ ลองเปลี่ยนช่วงเวลา หรือเลือกร้านอื่น' : 'ยังไม่มีร้านไหนมีผลแข่ง แต่ละร้านจะมี ranking ของตัวเองเมื่อมีแมตช์ที่ยืนยันผลในงานของร้าน')}</p>
         </div>
       )}
 
@@ -99,7 +97,7 @@ export function Rankings() {
                 <span className="podium__label">{p.label}</span>
                 <Avatar initial={p.row.name.charAt(0)} size={p.first ? 60 : 48} radius={14} fontSize={22} display />
                 <span className="podium__name">{p.row.name}</span>
-                <span className="podium__gym">{shop === ALL ? p.row.shop ?? '' : record(p.row)}</span>
+                <span className="podium__gym">{record(p.row)}</span>
                 <span className="podium__pts">{p.row.points}</span>
               </div>
             </Link>
@@ -115,7 +113,7 @@ export function Rankings() {
               as="li"
               dense
               highlight={r.userId === user?.id}
-              entry={{ no: i + offset, name: r.name, gym: [shop === ALL ? r.shop : null, record(r), `ร่วม ${r.events} งาน`].filter(Boolean).join(' · '), pts: r.points, to: `/players/${r.userId}` }}
+              entry={{ no: i + offset, name: r.name, gym: `${record(r)} · ร่วม ${r.events} งาน`, pts: r.points, to: `/players/${r.userId}` }}
             />
           ))}
         </ol>
